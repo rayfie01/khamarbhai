@@ -26,7 +26,7 @@ npm run build
 npm run preview
 ```
 
-Open http://localhost:3107. The preview serves only files from `out/`. No environment variables are required. Vercel builds with the Next.js preset and publishes `out/` as configured in `vercel.json`. Other static hosts can publish the same directory with directory-index support.
+Open http://localhost:3107. The preview serves only files from `out/`. No environment variables are required. Vercel runs `npm run build` and serves the static `out/` directory as configured in `vercel.json`. Other static hosts can publish the same directory with directory-index support.
 
 ## Page inventory
 
