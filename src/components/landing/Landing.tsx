@@ -314,13 +314,13 @@ function HarvestStory() {
               <span ref={status}>Our story</span>
             </div>
           </div>
-          <div className={styles.credit} aria-hidden="true">
-            AI-generated illustration
-            {illustrative ? " · Illustrative product data" : ""}
-          </div>
+          {illustrative && (
+            <div className={styles.credit} aria-hidden="true">
+              Illustrative product data
+            </div>
+          )}
           <span className={styles.srOnly}>
-            Visuals are AI-generated illustrations. Marketplace features and
-            data are illustrative.
+            Marketplace features and data are illustrative.
           </span>
         </div>
       </main>

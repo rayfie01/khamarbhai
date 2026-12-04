@@ -607,9 +607,7 @@ export default function ProductApp({
         </button>
         <nav>
           <button onClick={() => go("explore")}>Visit Marketplace</button>
-          <button onClick={() => router.push("/#innovation")}>
-            The bhAi way
-          </button>
+          <a href="/#innovation">The bhAi way</a>
           <button onClick={() => go("producer")}>For producers</button>
         </nav>
         <div className="header-actions">
