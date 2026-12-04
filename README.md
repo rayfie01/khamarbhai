@@ -67,3 +67,7 @@ Next.js static export, React, TypeScript, Tailwind CSS, Lucide React. Manrope an
 The landscape and produce artwork consists of original, AI-assisted, code-rendered illustrations. The `motion/` directory contains the editable film source, assets, storyboard, and rendered film. The landing page renders the reusable scene objects in the browser. MIT covers original project code and dependencies retain their own licenses.
 
 Project records include `AGENTS.md`, `docs/skills-audit.md`, `docs/motion.md`, `docs/plan.md`, `docs/design-system.md`, `docs/motion-audit.md`, and `docs/competition-compliance.md`.
+
+## Separate Aethermind video pitch
+
+The submission film was produced separately from the deployed prototype using Take One, OpenAI Codex, JavaScript Canvas, Playwright and Chromium for frontend screen capture, FFmpeg and FFprobe for encoding and verification, and Python for the original instrumental score. The working cut uses local Microsoft SAPI synthetic narration. Film illustrations created with AI are labeled on screen. The production used Tangail harvest footage by ZahidTushar (CC BY-SA 4.0), United Nations Goal 2 artwork, and Natural Earth national boundary data. The video credits and source notes accompany the separate film. The pitch's proposed 15% fee is separate from the frontend's illustrative 5% checkout fixture.
