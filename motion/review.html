@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Khamar bhAi film review</title>
+<style>
+body{background:#15261b;color:#f8f5ec;font:16px system-ui;max-width:1120px;margin:24px auto;padding:0 14px}
+video{display:block;width:100%}button{margin:12px 6px 8px 0;padding:6px 12px}textarea{display:block;width:100%;min-height:5rem}
+</style>
+<h1>Khamar bhAi film review</h1>
+<video id="film" src="./khamar-bhai-one-seed.mp4" controls muted playsinline></video>
+<button id="back">Previous frame</button><button id="next">Next frame</button><button id="stamp">Add timecode</button>
+<output id="out">0.000 s / frame 0</output>
+<label for="notes">Review notes</label>
+<textarea id="notes" placeholder="Add a timecode, then describe what you see."></textarea>
+<script>
+const video=document.querySelector('#film'),out=document.querySelector('#out'),notes=document.querySelector('#notes');
+const fps=30;
+const timestamp=()=>Math.max(0,Math.min(1139,Math.floor(video.currentTime*fps+.01)));
+function display(){ const n=timestamp();out.value=(n/fps).toFixed(3)+' s / frame '+n; }
+function step(delta){video.pause();video.currentTime=(Math.max(0,Math.min(1139,timestamp()+delta))+.1)/fps;}
+video.addEventListener('seeked',display);video.addEventListener('timeupdate',display);
+document.querySelector('#back').onclick=()=>step(-1);
+document.querySelector('#next').onclick=()=>step(1);
+document.querySelector('#stamp').onclick=()=>{notes.value+=(notes.value?'\n':'')+out.value+' — ';notes.focus();};
+</script></html>

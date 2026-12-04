@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khamar bhAi — motion proof</title>
+<style>
+  @font-face{font-family:FilmBangla;src:url("./assets/hind-siliguri-bengali-400-normal.woff2") format("woff2");font-display:block}
+  *{box-sizing:border-box}body{margin:0;background:#101e17;color:#f8f5ec;font:15px system-ui}
+  main{width:min(100%,177.778vh);margin:auto}canvas{display:block;width:100%;height:auto}
+  nav{display:flex;align-items:center;gap:12px;padding:12px}input{flex:1}
+  .render nav{display:none}
+</style>
+</head>
+<body>
+<main>
+<canvas width="1920" height="1080" aria-label="Illustrated Khamar bhAi film"></canvas>
+<nav aria-label="Motion proof controls">
+  <button type="button" id="play">Play</button>
+  <input type="range" min="0" value="0" max="37.966667" step="0.033333333333" aria-label="Timeline">
+  <output>0.00 / 38.00</output>
+</nav>
+</main>
+<script type="module">
+  import {renderFilm,DURATION} from './film.mjs';
+  const canvas=document.querySelector('canvas'),g=canvas.getContext('2d',{alpha:false});
+  const scrub=document.querySelector('input'),play=document.querySelector('#play'),readout=document.querySelector('output');
+  const params=new URL(location.href).searchParams;
+  if(params.has('render'))document.body.classList.add('render');
+  await document.fonts.load('32px FilmBangla','টাটকা টমেটো');
+  await document.fonts.load('22px FilmBangla','৳৮০১২');
+  await document.fonts.ready;
+  let current=0,wallTime=0,running=false,ticket=0;
+  window.renderFrame=(t)=>{renderFilm(g,t);return true;};
+  window.FILM_DURATION=DURATION;
+  window.READY=true;
+  function seek(t){current=t;scrub.value=t;readout.value=t.toFixed(2)+' / '+DURATION.toFixed(2);window.renderFrame(t);}
+  function tick(now){
+    if(!running)return;
+    seek(Math.min(37.966667,(now-wallTime)/1000));
+    if(current>=37.966667){running=false;play.textContent='Replay';return;}
+    ticket=requestAnimationFrame(tick);
+  }
+  function stop(){running=false;cancelAnimationFrame(ticket);play.textContent='Play';}
+  play.addEventListener('click',()=>{
+    if(running){stop();return;}
+    if(current>=37.96)seek(0);
+    running=true;play.textContent='Pause';wallTime=performance.now()-current*1000;
+    ticket=requestAnimationFrame(tick);
+  });
+  scrub.addEventListener('input',()=>{stop();seek(Number(scrub.value));});
+  seek(0);
+</script>
+</body>
+</html>

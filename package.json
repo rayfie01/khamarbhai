@@ -1,0 +1,36 @@
+{
+  "name": "khamar-bhai",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 0.0.0.0",
+    "build": "next build",
+    "start": "node scripts/serve.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/test.mjs",
+    "test:routes": "node scripts/routes-test.mjs",
+    "test:checkout": "node scripts/final-check.mjs",
+    "lint": "eslint src",
+    "preview": "node scripts/serve.mjs"
+  },
+  "dependencies": {
+    "@fontsource/hind-siliguri": "^5.3.0",
+    "@fontsource/manrope": "^5.3.0",
+    "lucide-react": "^0.468.0",
+    "next": "^16.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.0",
+    "playwright": "^1.50.0",
+    "prettier": "^3.10.2",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.0"
+  }
+}
