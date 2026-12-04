@@ -1,0 +1,84 @@
+.page {
+  min-height: 100svh;
+  padding: 30px clamp(24px, 8vw, 130px) 65px;
+  background: #eceee1;
+  color: #142f20;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font:
+    25px Georgia,
+    serif;
+  letter-spacing: -0.05em;
+}
+.brand strong {
+  color: #2d6642;
+}
+.intro {
+  margin: clamp(40px, 11vh, 113px) 0 38px;
+}
+.intro h1 {
+  font:
+    400 clamp(47px, 7vw, 110px)/0.92 Georgia,
+    serif;
+  letter-spacing: -0.065em;
+  margin: 0 0 20px;
+}
+.intro p {
+  font-size: 17px;
+  max-width: 435px;
+  color: #344c39;
+}
+.roles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  max-width: 1080px;
+}
+.roles a {
+  position: relative;
+  min-height: 218px;
+  padding: 28px;
+  transition: background-color 0.2s;
+  outline-offset: 4px;
+}
+.roles h2 {
+  font:
+    400 46px/0.98 Georgia,
+    serif;
+  margin: 20px 0 8px;
+  letter-spacing: -0.06em;
+}
+.roles p {
+  font-size: 16px;
+  color: inherit;
+  margin: 10px 28px 0 0;
+}
+.seller {
+  background: #173e2a;
+  color: #f8f5ec;
+}
+.seller:hover {
+  background: #224b32;
+}
+.buyer {
+  background: #c2dcb0;
+  color: #103a24;
+}
+.buyer:hover {
+  background: #b4d39e;
+}
+@media (max-width: 660px) {
+  .roles {
+    grid-template-columns: 1fr;
+  }
+  .roles a {
+    min-height: 185px;
+    padding: 21px;
+  }
+  .roles h2 {
+    margin-top: 12px;
+  }
+}
